@@ -10,7 +10,7 @@ public:
             else if(nums[m]<target){
                 l=m+1;
             }
-            else if(nums[m]>target){
+            else{
                 h= m-1;
             }
 
