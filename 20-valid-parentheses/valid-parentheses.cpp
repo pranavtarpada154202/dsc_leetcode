@@ -1,38 +1,27 @@
-#include <string>
-#include <stack>
-#include <unordered_map>
-
 class Solution {
 public:
-    bool isValid(std::string s) {
-        std::stack<char> st;
-        std::unordered_map<char, char> mapping = {
-            {')', '('},
-            {'}', '{'},
-            {']', '['}
-        };
-        
-        for (char c : s) {
-            // If the character is a closing bracket
-            if (mapping.find(c) != mapping.end()) {
-                // Get the top element of the stack if not empty, otherwise use a dummy character
-                char topElement = st.empty() ? '#' : st.top();
-                if (!st.empty()) {
-                    st.pop();
+    bool isValid(string s) {
+        stack<int> d;
+        for (char s1: s){
+             int a;
+            if(s1=='{' || s1=='[' || s1=='('){
+                d.push(s1);
                 }
+            else if(s1=='}' ||s1==']' ||s1==')'){
                 
-                // Check if the popped opening bracket matches the expected one
-                if (topElement != mapping[c]) {
-                    return false;
+                if (d.empty()){
+                    return 0;
                 }
-            } 
-            else {
-                // If it's an opening bracket, push it onto the stack
-                st.push(c);
+            
+           a = d.top();
+            if((a=='{' && s1!='}') || (a=='[' && s1!=']') || (a=='(' && s1!=')' )){
+                return 0;
+            }
+             d.pop();
+            
             }
         }
-        
-        // If the stack is empty, all brackets were matched correctly
-        return st.empty();
-    }
+        if(!d.empty()) return 0;
+          return 1;
+        }
 };
